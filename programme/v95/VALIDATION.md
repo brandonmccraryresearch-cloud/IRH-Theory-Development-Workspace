@@ -64,3 +64,8 @@ Not verified here: the main text's statement in §4.6 that the rotated states ar
 
 ## §4.6 scope fix (coordinator, 2026-11-25)
 - xelatex three passes exit 0; 0 missing characters, 0 undefined, 0 overfull; 51 pages. recompute_v95.py exit 0; check_tex_claims.py PASS 54 FAIL 0 exit 0. PDF text confirms the new sentence.
+
+## 10. Outside review round 2 (2026-11-29)
+- Checker: `python validation/check_tex_claims.py IRH_v95_draft.tex` → PASS 64 FAIL 0, exit 0 (was 54 checks). Plants: $-3.1793\to-1.6684$, §10 title → "Why four dimensions", `fig07_scaling.pdf` → `fig07.png`, range sentence → "varies by 32\%": each exits 1 with the intended guard named.
+- Figure script `figs/src/make_figs_2026-11-29.py` exit 0; asserts listed in `figs/FIGURES_PROVENANCE.md`.
+- Build: lualatex ×3 exit 0 each; 0 errors / 0 undefined / 0 missing characters; `pdftotext | grep -c '??'` = 0, `'[?]'` = 0; 47 pp. Pages 10–11, 30, 33 rendered and viewed.
