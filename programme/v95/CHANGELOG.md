@@ -122,3 +122,7 @@ Validation rerun: `recompute_v95_figs.log` 38 PASS, exit 0; `check_tex_claims_fi
 - Caption of `fig:chain`: one added sentence on the dashed $S^3$ input box; "substrate to the Standard Model" → "substrate to algebraic labels" and the quoted box text updated to match the figure. No other text change.
 - `validation/check_tex_claims.py`: new guards ($-3.1793$ present at $r=0.1072$; range/CV sentence present; §10 title; legacy PNGs absent; `fig:chain` caption names the external input; forbidden: $-1.6684$ unless tied to $r=0.35$, "Why four dimensions", "varies by 32"). PASS 64 FAIL 0; each new guard fires on a planted error (4 plants, all exit 1).
 - Rebuild lualatex ×3: 0 errors, 0 undefined, 0 missing characters, 0 `??`, 0 `[?]`; 49 → 47 pp. (the vector figures are shorter than the PNGs).
+
+## 2026-11-29 — "About this draft" Zenodo wording
+
+- Replaced "version 94 remains the citable record" (v94 was never deposited on Zenodo) with: version 94, kept in the public repository under `programme/v94/`, remains the record of what was claimed on that date; version 93.1 is the last edition deposited on Zenodo (doi:10.5281/zenodo.22821689). No other text changed. Rebuild LuaLaTeX x3: 0 errors, 0 undefined, 47 pp.; check_tex_claims PASS 64 FAIL 0.
