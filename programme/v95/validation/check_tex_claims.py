@@ -52,6 +52,13 @@ need("\\grade{F2/I1}" in cap("fig:droplet") and "119.06\\pm0.03" in cap("fig:dro
 need("\\grade{F2/I1}" in cap("fig:hessian") and "0.3423000506" in cap("fig:hessian"), "fig:hessian grade")
 need("6.7\\times10^{-11}" in cap("fig:rotd4") and "-5.6\\times10^{-13}" in cap("fig:rotd4"), "fig:rotd4 both N24 offsets")
 need("exact" not in cap("fig:rotd4").split("census")[-1][:60], "fig:rotd4 census not graded 'exact'")
+# outside-review guards (2026-11-28/29)
+need("-3.1793" in tex and "r=0.1072" in tex, "Ghat at a=8 stated as -3.1793 at r=0.1072")
+need("ranges from $0.5$ to $2.0$" in tex and "1/\\sqrt{10}\\approx31.6\\%" in tex, "Z^4 fourth moment range [0.5,2.0] and CV 1/sqrt10")
+need("\\section{Scaling in four dimensions}" in tex, "Sec. 10 titled 'Scaling in four dimensions'")
+for old in ("figs/fig02.png", "figs/fig07.png", "figs/fig09.png"):
+    need(old not in tex, f"legacy v94 figure {old} still included (baked-in text contradicts v95)")
+need("figs/fig09_chain.pdf" in tex and "external input" in cap("fig:chain"), "fig:chain marks S^3 as an external input")
 # forbidden statements (record-state guards)
 forbidden = [
   (r"c_L/c_T\s*=\s*\\sqrt\{?2", "cL/cT = sqrt2 (false: sqrt3)"),
@@ -68,6 +75,9 @@ forbidden = [
   (r"differ by a factor of about \$15\$", "thin-wall factor 15 stated for both routes"),
   (r"about \$15\$ times the thin-wall value", "thin-wall summary for one route only"),
   (r"reduces the one-mode band from \$11\.60", "11.60% without grid scope"),
+  (r"-1\.6684(?![\s\S]{0,90}r=0\.35)", "Ghat -1.6684 stated as the a=8, r=0.1072 value"),
+  (r"Why four dimensions", "old Sec. 8 title 'Why four dimensions'"),
+  (r"varies by \$?32", "'varies by 32%' (false: factor 4, CV 31.6%)"),
 ]
 bib = tex[tex.find("\\begin{thebibliography}"):]
 for pat, msg in forbidden:

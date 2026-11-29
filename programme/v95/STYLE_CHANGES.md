@@ -31,3 +31,8 @@ The figure files were already in colour (measured: every figure has saturated pi
 - Bibliography entries left unlinked (books and older papers whose entries state no DOI or arXiv id; none invented): ref3, ref6, ref10, ref21, ref24, ref25, ref30, ref31, ref32, ref47.
 - Checks: `validation/check_tex_claims.py` on the restyled source PASS 54 FAIL 0 (log `validation/check_tex_claims_style.log`); AI-tell heuristics unchanged in every count (`validation/ai_tell_style.log`); every DOI confirmed registered via the doi.org handle API.
 - The older PNG figures (fig02, fig03, fig05–fig09) are unchanged and already in colour; redrawing them as vector figures is still open, as before.
+
+## 2026-11-28/29 — topology-report format and keyword line
+- `97abc3a`: title block on page 1, header/footer labels, geometry, paragraph layout, magenta link block (Brandon, 2026-11-28 19:01 CST).
+- `bee1aff`: keyword line under the subtitle.
+- 2026-11-29: Figures 2, 12, 15 now vector PDF in the Matplotlib default palette (were raster v94 PNGs).

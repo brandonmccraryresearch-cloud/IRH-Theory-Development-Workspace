@@ -109,3 +109,20 @@ Validation rerun: `recompute_v95_figs.log` 38 PASS, exit 0; `check_tex_claims_fi
 
 ## 2026-11-25 (coordinator) — §4.6 scope fix
 - §4.6: degeneracy "to $3\times10^{-16}$" of the rotated $D_4$ states now scoped to the $N=32$ grid [F2/I1], with the $N=24$ aliasing break at $\sim10^{-9}$ stated. Source: run13/adj/a-gd3b_RULING.md R10. No grade raised.
+
+## 2026-11-28 — outside-review fixes F1–F4 (commit `2845e5b`)
+- F1: $\hat G$ at $a=8$, $r=0.1072$ is $-3.1793$ (was $-1.6684$, the $r=0.35$ value). F2: $\mathbb Z^4$ fourth moment ranges $[0.5,2.0]$, CV $1/\sqrt{10}\approx31.6\%$ (was "varies by 32%"). F3: "Why four dimensions" → §10 "Scaling in four dimensions", Derrick demoted to a scaling observation. F4: $2T\subset S^3$ stated as a set of wavevectors; internal $S^3$ named an input; F4b sextic test perturbs $(\psi-\bar\psi)^6$. Detail: `your_files/external-review-fixes-2026-11-28/CHANGES.md`.
+
+## 2026-11-28/29 — restyle and keyword line
+- `97abc3a` (2026-11-29T01:12Z): restyle to the topology-report format (title block, header/footer labels, geometry, magenta link block). Layout only; 51 → 48 pp.
+- `bee1aff` (2026-11-29T03:04Z): keyword line under the subtitle (Brandon, "Use both as drafted"). 48 → 49 pp.
+
+## 2026-11-29 — outside review round 2: figures and checker
+- Figures 2, 12 and 15 (labels `fig:moment`, `fig:scaling`, `fig:chain`) regenerated as vector PDFs from `figs/src/make_figs_2026-11-29.py`, replacing legacy v94 PNGs whose text contradicted the prose: fig02 legend now $\sum_{\pm e_\mu}(\hat k\cdot e_\mu)^4=2\sum_\mu\hat k_\mu^4$; fig07 title neutral ("Scaling exponents of the Swift–Hohenberg terms versus dimension $d$"); fig09 draws the internal $S^3\cong SU(2)$ as a dashed external-input box, cites Section 12.2 (not "§V.2"), says "$E_6$ as a label", fixes the so(8) glyph and drops the stray dot.
+- Caption of `fig:chain`: one added sentence on the dashed $S^3$ input box; "substrate to the Standard Model" → "substrate to algebraic labels" and the quoted box text updated to match the figure. No other text change.
+- `validation/check_tex_claims.py`: new guards ($-3.1793$ present at $r=0.1072$; range/CV sentence present; §10 title; legacy PNGs absent; `fig:chain` caption names the external input; forbidden: $-1.6684$ unless tied to $r=0.35$, "Why four dimensions", "varies by 32"). PASS 64 FAIL 0; each new guard fires on a planted error (4 plants, all exit 1).
+- Rebuild lualatex ×3: 0 errors, 0 undefined, 0 missing characters, 0 `??`, 0 `[?]`; 49 → 47 pp. (the vector figures are shorter than the PNGs).
+
+## 2026-11-29 — "About this draft" Zenodo wording
+
+- Replaced "version 94 remains the citable record" (v94 was never deposited on Zenodo) with: version 94, kept in the public repository under `programme/v94/`, remains the record of what was claimed on that date; version 93.1 is the last edition deposited on Zenodo (doi:10.5281/zenodo.22821689). No other text changed. Rebuild LuaLaTeX x3: 0 errors, 0 undefined, 47 pp.; check_tex_claims PASS 64 FAIL 0.
