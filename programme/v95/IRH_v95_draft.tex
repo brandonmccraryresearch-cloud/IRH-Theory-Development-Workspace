@@ -1,6 +1,6 @@
 % !TEX program = lualatex
 \documentclass[a4paper,11pt]{article}
-\usepackage[a4paper,top=2.5cm,bottom=2.4cm,left=2.4cm,right=2.4cm]{geometry}
+\usepackage[a4paper, top=2.2cm, bottom=2.2cm, left=1.7cm, right=1.7cm]{geometry} % restyle 2026-11-28: topology-report geometry
 \usepackage{amsmath,amsthm}
 \usepackage{fontspec}
 \usepackage{unicode-math}
@@ -17,8 +17,8 @@
 \usepackage{caption}
 \usepackage{hyperref}
 \newcommand{\JSshorttitle}{Intrinsic Resonance Holography, v95}
-\newcommand{\JSauthor}{B.\ D.\ McCrary}
-\newcommand{\JSfootline}{Draft of November 25, 2026}
+\newcommand{\JSauthor}{Programme Draft, Version 95}
+\newcommand{\JSfootline}{Dynamical Selection of a $D_4$ Substrate from Interference Dynamics}
 \usepackage{etoolbox}
 % ==============================================================================
 % JOURNAL STYLE BLOCK (2026-11-26), built on the preamble of the corrected
@@ -161,9 +161,9 @@
 % ---- abstract in a light panel ---------------------------------------------
 \newtcolorbox{jsabstractbox}{enhanced, breakable, colback=bgsubtle,
   colframe=bgsubtle, boxrule=0pt, arc=2pt, borderline west={2.2pt}{0pt}{trueaccent},
-  left=10pt, right=10pt, top=8pt, bottom=8pt}
+  left=10pt, right=10pt, top=6pt, bottom=6pt}
 \renewenvironment{abstract}
-  {\begin{jsabstractbox}{\small\bfseries\color{truetext}\MakeUppercase{Abstract}\par}\vspace{3pt}\small}
+  {\begin{jsabstractbox}{\small\bfseries\color{truetext}\MakeUppercase{Abstract}\par}\vspace{2pt}\small\linespread{1.0}\selectfont}
   {\end{jsabstractbox}}
 
 \makeatletter\renewcommand\@biblabel[1]{\textcolor{truetext}{[#1]}}\makeatother
@@ -180,16 +180,17 @@
   {\color{trueaccent}\hrule height 2.2pt}\vskip 0.3em
   {\color{borderhairline}\hrule height 0.4pt}\vskip 1.6em
   \begin{center}%
-    {\LARGE\bfseries\color{inkprimary}\@title\par}\vskip 1.4em
-    {\normalsize\color{inkprimary}\lineskip .5em\begin{tabular}[t]{c}\@author\end{tabular}\par}\vskip 1em
+    {\LARGE\bfseries\color{inkprimary}\@title\par}\vskip 0.9em
+    {\normalsize\color{inkprimary}\lineskip .5em\begin{tabular}[t]{c}\@author\end{tabular}\par}\vskip 0.5em
     {\small\color{inksecondary}\@date\par}%
-  \end{center}\par\vskip 1.2em}
+  \end{center}\par\vskip 0.4em}
 \makeatother
 \usepackage{newunicodechar}
 \newunicodechar{ℤ}{$\mathbb{Z}$}
-\setlength{\parskip}{0.45em}
-\setlength{\parindent}{1.2em}
-\linespread{1.06}
+% restyle 2026-11-28: paragraph layout of the topology report
+\setlength{\parskip}{6pt}
+\setlength{\parindent}{0pt}
+\linespread{1.08}
 \numberwithin{equation}{section}
 \newtheoremstyle{jsplain}{8pt}{8pt}{\itshape}{}{\bfseries\color{truetext}}{.}{0.5em}{}
 \newtheoremstyle{jsrem}{6pt}{6pt}{\normalfont}{}{\itshape\color{inksecondary}}{.}{0.5em}{}
@@ -210,25 +211,24 @@
 
 \begin{document}
 
-\begin{titlepage}
-\centering
-\thispagestyle{empty}
-{\color{trueaccent}\hrule height 2.2pt}\vskip 0.3em
-{\color{borderhairline}\hrule height 0.4pt}
-\vspace*{2.2cm}
-{\LARGE\bfseries\color{inkprimary} Intrinsic Resonance Holography}\\[0.8em]
-{\Large\color{truetext} Dynamical selection of a $D_4$ substrate from interference dynamics}\\[1.2em]
-{\large\color{inksecondary} Version 95 (draft of November 25, 2026)}\\[2.5em]
-{\large Brandon D. McCrary}\\[0.4em]
-\textit{Independent researcher}\\[0.3em]
-ORCID \href{https://orcid.org/0009-0008-2804-7165}{0009-0008-2804-7165}\\[2.5em]
-\begin{tcolorbox}[enhanced, width=0.9\linewidth, colback=bgsubtle, colframe=bgsubtle, boxrule=0pt, arc=2pt, borderline west={2.2pt}{0pt}{trueaccent}, left=10pt, right=10pt, top=8pt, bottom=8pt, halign=justify]
-\small
-This is a working draft of the ninety-fifth edition. It supersedes version 94 (November 14, 2026) as a statement of the programme, but version 94 remains the citable record of what was claimed on that date. Every change from version 94 is listed in Appendix~\ref{app:corrections} and in the accompanying change log. Verification data, scripts and the frozen pre-registrations referred to in the text are in the public repository \texttt{IRH-Theory-Development-Workspace} (GitHub account \texttt{brandonmccraryresearch-cloud}), under \texttt{programme/}.
-\end{tcolorbox}
-\vfill
-{\color{borderhairline}\hrule height 0.6pt}
-\end{titlepage}
+\pagecolor{surface}
+\color{inkprimary}
+\linespread{1.08}\selectfont
+
+% ==============================================================================
+% TITLE BLOCK (restyle 2026-11-28): same format as the topology report
+% ==============================================================================
+\title{\textbf{\huge Intrinsic Resonance Holography}\\[0.6em]
+\Large Dynamical Selection of a $D_4$ Substrate from Interference Dynamics}
+\author{\textbf{Brandon D. McCrary}\\[0.25em]
+\textit{Independent Researcher}\\[0.25em]
+\href{https://orcid.org/0009-0008-2804-7165}{ORCID: 0009-0008-2804-7165}\\[0.6em]
+{\small \parbox{0.92\textwidth}{\centering \textbf{Verification Data, Scripts and Pre-registrations:}\\
+{\color{neonmagenta}\hypersetup{urlcolor=neonmagenta}\href{https://github.com/brandonmccraryresearch-cloud/IRH-Theory-Development-Workspace}{\nolinkurl{https://github.com/brandonmccraryresearch-cloud/IRH-Theory-Development-Workspace}}}}}}
+\date{Version 95 (draft of November 25, 2026)}
+\maketitle
+\thispagestyle{fancy}
+
 
 \begin{abstract}
 \noindent
@@ -237,8 +237,13 @@ We study a real scalar field $\psi$ on $\mathbb{R}^4$ whose free energy is the S
 Three results of the present edition bear on how the pattern could be read as spacetime. First, the Gaussian Swift--Hohenberg measure is not reflection positive: its propagator increases with $k^2$ below the shell, so it has no Källén--Lehmann representation, and the reflected kernel changes sign. Second, the long-wavelength phonons of the relaxed $D_4$ crystal form four gapless branches with exactly isotropic quadratic dispersion but two speeds, $c_L/c_T=1.731985$, within $10^{-4}$ of $\sqrt3$; we derive $c_L^2/c_T^2=3$ in closed form from a Cauchy relation that the shell geometry enforces, and show that an isotropic four-dimensional solid with a single sound speed would need a negative bulk modulus. Third, these two results remove the constructive routes of the two readings of the four-dimensional base that had been on the table, and under the rule fixed in advance the working reading becomes the one in which spacetime emerges from defect dynamics, a reading for which no construction yet exists. The algebraic sector is unchanged: $\mathfrak{so}(8)$ is excluded as a gauge algebra, the vertices of the 24-cell form the binary tetrahedral group whose McKay correspondent is affine $E_6$, and $E_6$ enters only as a label. Three generations of matter are an input. Every result carries an evidence grade, defined in Appendix~\ref{app:grades}, and no grade has been raised in this edition.
 \end{abstract}
 
+\begin{jsabstractbox}{\small\bfseries\color{truetext}\MakeUppercase{About this draft}\par}\vspace{2pt}\small\linespread{1.0}\selectfont
+This is a working draft of the ninety-fifth edition. It supersedes version 94 (November 14, 2026) as a statement of the programme, but version 94 remains the citable record of what was claimed on that date. Every change from version 94 is listed in Appendix~\ref{app:corrections} and in the accompanying change log. Verification data, scripts and the frozen pre-registrations referred to in the text are in the public repository \texttt{IRH-Theory-Development-Workspace} (GitHub account \texttt{brandonmccraryresearch-cloud}), under \texttt{programme/}.
+\end{jsabstractbox}
+
+\clearpage % restyle 2026-11-28: contents start on page 2, as in the topology report
 \tableofcontents
-\clearpage
+\newpage
 
 %===========================================================================
 \section{Introduction}\label{sec:intro}
