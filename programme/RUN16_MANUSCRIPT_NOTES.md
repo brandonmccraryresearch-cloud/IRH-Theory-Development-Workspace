@@ -22,7 +22,7 @@ Source: `a-gd3_RULING.md`, sha256 `b23e4b8d48e0f85bd62e300a7d2b005361dea4a1c211e
 
 Source: `a-ga12_RULING.md`, sha256 `885fd272698ff061c9935c9afce239e8529fdd2a7db5766d536d74f3d2800984`.
 
-- If v95 cites the S2 all-directions cover: "Coverage 93.769% ±0.054% stands (run-13 measurement; not re-measured)." Route B2a certifies "990 of 1003" run-13 main gap nodes at node level, "not integrated into the main tiling (C/I1, F3, one route)"; the new certificates "must not be read as a coverage change". S2 is OPEN; the overall G-A12 grade stays F3 (S1 part unchanged).
+- If v95 cites the S2 all-directions cover: "Coverage 93.769% ±0.054% stands (run-13 measurement; not re-measured)." Route B2a certifies "990 of 1003" run-13 main gap nodes at node level, "not integrated into the main tiling (C/I1, F3, one route)"; the new certificates "must not be read as a coverage change". S2 is OPEN (a-ga12 §R10); G-A12's first Status line (CLOSED-scoped, run 11) is unchanged.
 - Ball residual: "residual unchanged, ball 0 0.4819 ru (21 gaps) and ball 1 0.4649 ru (8 gaps) (C/I1)". The guard reading ("the residual is enclosure-limited") is "C/I1, sample only"; A-1603 is NOT MET. Nothing certifies a ball box.
 - Ball vertices: "ray discontinuities of the route's functional (hypothesis, grade D)" — never stated as a result.
 
