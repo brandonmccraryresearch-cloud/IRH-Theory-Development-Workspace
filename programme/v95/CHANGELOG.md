@@ -126,3 +126,12 @@ Validation rerun: `recompute_v95_figs.log` 38 PASS, exit 0; `check_tex_claims_fi
 ## 2026-11-29 — "About this draft" Zenodo wording
 
 - Replaced "version 94 remains the citable record" (v94 was never deposited on Zenodo) with: version 94, kept in the public repository under `programme/v94/`, remains the record of what was claimed on that date; version 93.1 is the last edition deposited on Zenodo (doi:10.5281/zenodo.22821689). No other text changed. Rebuild LuaLaTeX x3: 0 errors, 0 undefined, 47 pp.; check_tex_claims PASS 64 FAIL 0.
+
+## 2026-12-09 — Dimensionless form (applied on Brandon's word, 17:22 CST)
+
+Source: `~/workspace/research/dimensionless-conversion-2026-12-09/conversion/v95_dimensionless.patch` (deepest-research validation "ready with corrections", all corrections folded in except the open item below).
+
+- New subsection "Dimensionless form" (`sec:dimless`): cubic shift $c=u/(3v)$, rescaled free energy $\tilde F$, parameters $\varepsilon_r$, $\psi'$, $\eta=\psi'/\sqrt{\varepsilon_r}$. Map checked to residual 0 in SymPy, NumPy, Singular (grade B). Standard PFC/Swift–Hohenberg rescaling (Elder–Grant 2004; Tóth–Provatas 2014; Abdalla et al. 2022); only its application to this record is new.
+- Band paragraph: the $D_4$ band stated as a wedge of constant $\eta$ (82/82 recorded rows, C/I1) alongside 758/6561 = 11.5531%.
+- Barrier-to-noise ratio "about 7.3" corrected to 7.44 (two places).
+- Open, marked TODO in source (Brandon's call): whether $\psi$ is a coarse-grained or an ensemble-averaged density.
