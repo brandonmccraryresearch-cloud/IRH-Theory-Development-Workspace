@@ -135,3 +135,7 @@ Source: `~/workspace/research/dimensionless-conversion-2026-12-09/conversion/v95
 - Band paragraph: the $D_4$ band stated as a wedge of constant $\eta$ (82/82 recorded rows, C/I1) alongside 758/6561 = 11.5531%.
 - Barrier-to-noise ratio "about 7.3" corrected to 7.44 (two places).
 - Open, marked TODO in source (Brandon's call): whether $\psi$ is a coarse-grained or an ensemble-averaged density.
+
+## 2026-12-09 — Reading of $\psi$ (Brandon's word, 17:29 CST: "Both")
+
+- The TODO in `sec:dimless` is replaced by an Input paragraph: $\psi$ is a coarse-grained density in the noise-driven runs (noise strength $\Theta$) and the ensemble-averaged density for the mean-field statements ($\Theta\to0$: barrier, $\eta$ wedge, competitor ordering, zero-noise winner); the two are not combined in one equation. Following Archer and Rauscher, J. Phys. A 37 (2004) 9325, doi:10.1088/0305-4470/37/40/001 (new ref. [50], metadata checked on ADS/IOP 2026-12-09).
