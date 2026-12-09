@@ -87,3 +87,7 @@ R40-F-1087 … R40-F-1091 and R40-S-603, R40-S-604, in `agy-config/LESSONS.md`. 
 ## Independent verification and merge
 
 v-rec42 (independent verifier agent): **CONDITIONAL GO** — both verdicts stand; R1–R3 (wording/disclosure only) applied before merge; advisories A1–A6 in `adj/ADJUDICATION.md` §6 (A4 deleted-input blind spot in check_record → run 43). Report `swarm/run42/v-rec42/VREC42_REPORT.md` (sha256 `c3be73c7…a44a`).
+
+## Close
+
+Merged: branch `run42/record-end` (commit `30b9f9d`) merged --no-ff to IRH main as `d8bb438`, pushed to origin (main in sync). **Close-phase boot identity, checked 2026-12-09 16:12:41 UTC:** boot_id `fbbece77-2dcd-4a2e-9c6d-8c85db739540`, uptime 815.12 s. The filed solves ran in boot `50481963-…`; one restart fell after CHAIN DONE (correction 74) and killed no step. Checkers, packets, verification and merge ran in fbbece77. Run-43 agenda: `research/innovation-sprint-2026-12-02/RUN43_AGENDA_REFRAMED.md`.
