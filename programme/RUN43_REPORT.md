@@ -39,7 +39,7 @@ $F_{c10}=2.1999928\times10^{-7}$, $F_{c08}=3.6534790\times10^{-7}$.
 
 ## Record corrections 78–84
 
-`coord/RECORD_CORRECTIONS_78plus.md`: 78 agenda leakage notation; 79 run-41 packets missing 3 outputs each (repaired); 80 D-43b staged post-freeze; 81 D-43b control repair gate; 82 D-43c difference below PS range; 83, 84 restarts; 85 ruling text price-gate figure; 86 D-43b gate-reading wording; 87 checkers staged post-freeze.
+`coord/RECORD_CORRECTIONS_78plus.md`: 78 agenda leakage notation; 79 run-41 packets missing 3 outputs each (repaired); 80 D-43b staged post-freeze; 81 D-43b control repair gate; 82 D-43c difference below PS range; 83, 84 restarts; 85 ruling text price-gate figure; 86 D-43b gate-reading wording; 87 checkers staged post-freeze; 88 v-rec43 carried findings; 89 AM-R42-C72 accepted (interim D-4202a rule lapses).
 
 ## Lessons
 
@@ -47,7 +47,7 @@ R40-F-1092 (restarts outpace a two-step cell; resume scripts read the dead boot 
 
 ## Needs Brandon
 
-- AM-R42-C72 (post-hoc checker-bar change in run 42, a loosening) still pending; D-4202a's checker counts as FAIL until he decides. Run 43 made no bar change.
+- AM-R42-C72 (run-42 correction 72, post-result D-42b checker-bar change): **ACCEPTED by Brandon 2026-12-09 14:19 CST** (recorded in `AMENDMENTS_PENDING_BRANDON.md`). The interim v1-FAIL rule for D-4202a's checker has lapsed and is not carried forward; checker v2 (fresh-pair bar $10^{-3}$ relative) stands. D-4202a's verdict is unchanged: NOTDONE (mixed split). Run 43 made no bar change. Nothing else from this run needs Brandon except the quarantine deletion below.
 - Whether to delete the ~1.1 GB of quarantined restart attempts.
 
 ## Open

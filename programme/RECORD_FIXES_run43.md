@@ -67,3 +67,7 @@ The ruling first gave the c08 gate as 2892.1 s; that is the boot-1ab9e37b quaran
 ## 88: v-rec43 non-blocking findings carried to run 44
 
 `check_record.py` accepts a control row with exitCode 1 (tightening queued); the D-43b j0 control gate passed by $1.07\times10^{-10}$ against a stale-block reference value and must be re-anchored for repaired-block runs.
+
+## 89: AM-R42-C72 accepted — interim D-4202a checker rule lapses
+
+Brandon ACCEPTED run-42 correction 72 (AM-R42-C72) on 2026-12-09 at 14:19 CST (recorded in `~/workspace/research/vertex-ai-run/AMENDMENTS_PENDING_BRANDON.md`). The interim rule ("until Brandon decides, D-4202a's checker row is treated as v1 FAIL") lapses and is NOT carried forward as active. `d42c_chk.py` v2 (fresh-pair agreement bar = the frozen EXP-4202 (d)1 control tolerance, $10^{-3}$ relative; stale decisive pair kept at $10^{-6}$) stands as D-4202a's checker. D-4202a's verdict is unchanged: NOTDONE (mixed split); no grade moves. Earlier run-43 text that called the item pending (RUN43_REPORT.md "Needs Brandon", run-44 agenda queue) has been updated.
