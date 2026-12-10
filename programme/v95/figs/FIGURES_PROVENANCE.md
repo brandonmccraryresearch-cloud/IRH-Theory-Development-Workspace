@@ -1,6 +1,6 @@
 # Record-computed figures (2026-11-25)
 
-Built from the adjudicated run records (run 12 G-A19; run 13 K-B1, G-D3b/EXP-1312, G-A10, EXP-1320) by figure scripts kept outside this repository with the author's working records; each figure was checked by a claim checker (67 checks, eight planted wrong variants rejected), an 8-pt printed-size floor at `\textwidth`, and a simulated colour-vision check. See `../VALIDATION.md` §8–9.
+Built from the adjudicated run records (run 12 G-A19; run 13 K-B1, G-D3b/EXP-1312, G-A10, EXP-1320) by figure scripts kept outside this repository with our working records; each figure was checked by a claim checker (67 checks, eight planted wrong variants rejected), an 8-pt printed-size floor at `\textwidth`, and a simulated colour-vision check. See `../VALIDATION.md` §8–9.
 
 | file | sha256 |
 |---|---|
