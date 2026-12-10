@@ -81,7 +81,7 @@
 
 ## FP-review proposed corrections 141–146 (reviewer) and 161–164 (killer), 2026-12-10 ~20:38–20:42Z
 
-- Not yet ruled; for the grader / v-rec46 to rule (ACCEPT / ACCEPT-MODIFIED / REJECT). None changes a band, grade or the recount. Numbers 147–160 are free.
+- Not yet ruled; for the grader / v-rec46 to rule (ACCEPT / ACCEPT-MODIFIED / REJECT). None changes a band, grade or the recount. Numbers 147–160 were free at filing; v-rec46 later took 147 (below), so 148–160 remain free.
 
 | # | Source | Subject |
 |---|---|---|
