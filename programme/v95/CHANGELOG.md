@@ -139,3 +139,9 @@ Source: `~/workspace/research/dimensionless-conversion-2026-12-09/conversion/v95
 ## 2026-12-09 — Reading of $\psi$ (Brandon's word, 17:29 CST: "Both")
 
 - The TODO in `sec:dimless` is replaced by an Input paragraph: $\psi$ is a coarse-grained density in the noise-driven runs (noise strength $\Theta$) and the ensemble-averaged density for the mean-field statements ($\Theta\to0$: barrier, $\eta$ wedge, competitor ordering, zero-noise winner); the two are not combined in one equation. Following Archer and Rauscher, J. Phys. A 37 (2004) 9325, doi:10.1088/0305-4470/37/40/001 (new ref. [50], metadata checked on ADS/IOP 2026-12-09).
+
+## 2026-12-09 — Author phrasing (Brandon's word, 18:50 CST)
+
+- Nine "the author"/"the author's" phrasings replaced by "we"/"our" (or "this programme" where the sentence meant the work, not the person): lines ~272, 529, 1084, 1134 (two), 1202, 1222, 1234, 1242, 1303. Author metadata (`\author{}`, `pdfauthor`) unchanged. No other wording, math, grades or claims changed; the barrier/$\varepsilon_r$ sentence (~line 616, correction 97 pending) untouched.
+- `figs/FIGURES_PROVENANCE.md`: one matching phrase.
+- Build: LuaLaTeX ×3, exit 0; 0 errors, 0 undefined, 0 missing characters, 0 overfull; 49 pages (unchanged).
