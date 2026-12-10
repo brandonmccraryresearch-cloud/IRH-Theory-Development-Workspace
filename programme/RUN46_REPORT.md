@@ -55,3 +55,6 @@ G-D3; the barrier's $\varepsilon_r$-law (still no certified index-1 saddle off o
 
 ## 9. Lessons
 R40-F-1109–1124, R40-S-612–616 in `agy-config/LESSONS.md`. Next: R40-F-1125 / R40-S-617.
+
+## Close
+Closed 2026-12-10 ~23:35Z in boot `f4061fd7-a733-49ba-8911-deec18cfe09f` (ninth restart ~23:29Z, after v-rec46 finished). Independent verifier v-rec46 **CONDITIONAL GO** (22:00–22:08Z, boot `1316a121`): all verdicts, grades and the recount reproduced with own code; sole condition R1 / correction 147 (packet 4603a fails checker CR2 on stage stamps; routed to the `check_record.py` maintainer). FP corrections 141–146 and 161–164 all ACCEPT, applied as record notes. FP_REVIEW.md present (reviewer + independent killer and pattern-seeker, all on one boot). Merge to IRH main as `run46/record-end`, commit `6a9da02`, merge `860ebee` (pushed, confirmed by `git ls-remote origin main`). Run-47 agenda `innovation-sprint-2026-12-02/RUN47_AGENDA_REFRAMED.md` written in the same turn (sha `c3686a171753`); it leads with L47-FP2 (alternative carrier phases / hole-centred seed) and carries L46-B with a frozen deferral trigger.
