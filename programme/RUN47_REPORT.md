@@ -98,3 +98,13 @@ Shared board COORD-R47-1..4 (deflate script named; measured-cost
 pricing with uncertainty; heartbeat ≠ liveness; fixed-seed retry is
 a determinism check). Methodologist pass at close:
 `coord/METHODOLOGIST_R47.md`.
+
+## Close
+
+Merged to main under Brandon's delegation; run-48 agenda frozen
+(`~/workspace/swarm/run48/coord/AGENDA48.md` + `FREEZE48.md`, hand-2
+checked, pre-mortem amendments adopted) and desk lanes launched;
+heavy from 10:00–12:00Z (wave 58 claimed 08:00–10:00Z). Fork brief
+decisions + A-11 identity question to Brandon, nothing decided.
+Methodologist METH-R47 direction-checked CORRECT-WITH-NOTES; gate
+budget 6 of 10.
