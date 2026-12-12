@@ -1,0 +1,55 @@
+# IRH run 47 — verifier spot-check report (separated hands)
+
+- **Verifier:** spot-checking verifier (depth-2 subagent), 2026-12-12 ~02:13Z. Verifies only; does not grade, build, or decide stops.
+- **Scope (adopted overhaul):** one packet in full (FP2, `w-fp2/packet/review_E-4703a/review.json`) + every load-bearing verdict (P4 RUNNER-UP, cheap checks, FP2 NOTDONE/PARKED chain).
+- **Method:** own recomputation from raw records (`logs/*.json`, grid files, `kc1_results.jsonl`, per-check JSONs), not builders' summaries. Light work only, no heavy lock, nothing deleted; tamper copies in `/tmp` with mirrored layout (`exp/` alongside `packet/`), deleted after.
+- **Overall: PASS on all four items. No load-bearing verdict failed; nothing is withdrawn to NOTDONE under EXP-4703 §5.5.**
+
+## 1. FP2 packet in full — PASS
+
+- `check_record.py` sha256 `b9d8b09dd1700d36c9de4678a71aaf9d67d8d2e1cf9ddac3a53a9ba1c9f50359` (matches `b9d8b09d…`).
+  - conda Python 3.11.16 (`~/miniconda3/envs/jacobian-conjecture-2d/bin/python`): **rc 0** ("Record consistency checks passed…").
+  - system Python 3.12.3: **rc 0**.
+  - `--self-test` (conda): rc 0, 21 tests OK.
+  - Tamper on `/tmp` copy (mirrored `exp/` + `packet/` layout, deleted after): flipping the run row's `exitCode` to 1 → **rc 1**; appending to packet `STATUS.md` → **rc 1** (manifest digest mismatch + evidencePointer sha mismatch).
+- **Evidence pointers:** all 11 digest-match on my own sha256 recomputation (EXP-4703.md `7c284cba…`, SRC_SHA256_FP2.txt, verdict_L47-FP2.json, 3 done markers, `a5s_hole_e4.json`, both cert records, STATUS.md, DEVIATIONS.md). Packet copies of `a5s_hole_e4.json` / `a5c_hole_e4.json` / `a5c_hole_e4.attempt1.json` are byte-identical to the `logs/` originals.
+- **Run row vs raw records:**
+  - Search (`logs/a5s_hole_e4.json`): $\Delta F_{hole}$ method (i) $87.61641959266794$, method (ii) $87.61641959266792$, `methods_reldiff` $1.621939675379205\times10^{-16}$ ($\le10^{-7}$), field reldist mod reflections $7.369\times10^{-11}$; string $i_{max}=1$ interior, $E_{max}=2.6557114772024133 > \max(E_0=0.0,\ E_{16}=-586.6026811900837)$ — full-segment check passes as recorded. Same-box $\Delta F_{hole} < \Delta F_{site}=88.08383325924657$ (record value).
+  - Certificate, both attempts (`logs/a5c_hole_e4.attempt1.json`, `logs/a5c_hole_e4.json`): `total_negative` 1 (eeee `n_below_minus_tau` exactly 1; my recomputation $\sum n_{below}\times mult = 1$), `complete_all` True (all 16 subsectors complete), `converged_all` False (exactly the four single-o subsectors unconverged), `certified_index1` False, `reps` None (all 16 explicit), $\tau=0.00018921191191855627$, $\lambda_0=-0.18921191191855627$.
+  - Single-o sectors (both attempts, identical): oeee eig0 $+0.0021637123365391936$ res0 $2.1188388073863844\times10^{-5}$; eoee $+0.0021637123350593803$ / $2.1204755346126642\times10^{-5}$; eeoe $+0.0021637123354800556$ / $2.118674540461288\times10^{-5}$; eeeo $+0.0021637123347426593$ / $2.1026765066634856\times10^{-5}$; all iters 400, converged False, complete True, `n_below_minus_tau` 0, one translation constrained each (axes 0/1/2/3 resp.). Res0 $\sim2.1\times10^{-5}$ exceeds the $10^{-5}$ bar in every case.
+  - **Attempts identical:** eig/res/iters/converged/complete/`n_below_minus_tau` identical on all 16 subsectors; the only record differences are top-level `boot` (76e5e739… → 924eccaf…) and the four re-run sectors' `cpu_s`. "Bit-identical" in the adjudication is accurate for the eigensolver output; cpu_s/boot differ, as STATUS.md states.
+  - Guard: `identity_guard.pass` True, plus `CRYSTAL-D4`, minus `UNIFORM`; NWS ratio $7.139017736100486$ — as recorded.
+  - Done markers present: `done_c0_firstchunk.json`, `done_s_hole_e4.json` (recovery marker, chunk completed 22:52:34Z rc 0, not re-run), `done_c_hole_e4.json` (attempt 1 + attempt_2). No bond/e2/control done markers; no bond/e2/site/planted logs exist.
+  - Counted CPU: $3.390531 + 2499.566925 + 1122.095912 + 517.393107 = 4142.446475$ s $= 4142.45/14400$ as recorded.
+- **Controls recorded not-run, not passes:** both control rows (`e4703a-ctl-site`, `e4703a-ctl-planted`) have `actuallyExecuted: false`, `exitCode: null`, `record: null`, notes stating NOT RUN / not a pass; `chunkRecord.not_run` lists bond search/cert e4, hole+bond e2, site control, planted control; `verdict_L47-FP2.json` `controls_run` all false.
+- **Missing fields genuinely absent:** in both cert records, zero occurrences of `rayleigh`/`quotient` (F-1122 translation Rayleigh quotients absent; constrained counts `n_below_minus_tau`, `n_translations_constrained`, `translation_axes` are present) and exactly one `"boot"` key (top-level only; no per-subsector boot ids, F-1114). Both absences are named in `chunkRecord.missing_fields` and in `verdict_L47-FP2.json`, not invented. Note EXP-4703 §5.4: a missing required field means no verdict is claimed and the lane is NOTDONE with the field named — that is exactly the recorded state (band NOTDONE, grade null, outcome inconclusive), so the packet is consistent with the frozen rule.
+
+## 2. P4 verdict RUNNER-UP (C/F3/I1) — PASS
+
+- Checker re-run by me: `exp/EXP-4701-packet/scripts/check_packet.py` rc 0 under conda Python and rc 0 under system Python (13/13 checks pass each, incl. frozen EXP-4701/A1 shas, Q4 controls, CPU cap).
+- Own recomputation from `logs/grid_A.json` / `logs/grid_B.json`: 159 points each, identical $\eta$ sets; worst tool difference in $f_{A_2\oplus A_2}$ (and both gaps) $5.551115123125783\times10^{-17}$ over all 159 points ($\approx5.6\times10^{-17}$ as claimed); gap fields exactly $f_{A_2\oplus A_2}-f_{D_4}$ / $f_{A_2\oplus A_2}-f_{\mathrm{fcc12}}$ (identity error 0.0).
+- Wedge ($|\eta|\in[0.5671599024481397,\ \sqrt{141/295}]$): 110 points, 109 interior ($f_{D_4}<0$). Min interior gap vs $D_4$ $+0.0002897948727211899$ at $|\eta|=0.69$, identical in both tools; **never below $D_4$** in the interior (no negative gap). Min gap vs fcc12 $-0.003625280638770552$ (A) / $-0.003625280638770545$ (B) at $|\eta|=0.66$.
+- Below fcc12 on a single 47-consecutive-coarse-point run, $|\eta|\in[0.584,0.676]$, in both tools — exactly as claimed. CPU $271.326 + 408.709 = 680.035$ s $\approx 680.0$ s.
+- Verdict RUNNER-UP stands on the raw grids. (Grade C/F3/I1 is the grader's call; I verify the numbers and band inputs only.)
+
+## 3. Cheap checks (7) — PASS (load-bearing ones spot-checked)
+
+- Frozen sha: `exp/EXP-4702.md` sha256 $=$ `11be4ba0795cdec568367cecd07d057b36965919509c670849a54a0025df0bc6`, matching `PACKET-4702.json` and `review.json`. Amendments A1–A4 present as separate files (frozen EXP unedited), shas `743cd79b…`, `9db52df4…`, `88cb09e7…`, `ced55fb5…`, each recorded in `SRC_SHA256_4702.txt`; each amendment states it amends the frozen sha and what it changes (A1/A2 K-C1, A3 K-R1 run-1 DEMOTE withdrawn, A4 K-L1). (`SRC_SHA256_4702.txt` is an append log including superseded code shas; the EXP + amendment entries match the files.)
+- **P1 SIGNATURE-PASS:** raw `p1_e2.json` signature $0.9963533053345646$, `p1_e4.json` $0.9732964706729706$ — both $\ge 0.8$ frozen bar; second-tool files agree to $1.1\times10^{-16}$ (e2) / $2.2\times10^{-16}$ (e4); residuals $7.52\times10^{-5}$ / $7.58\times10^{-5}$ $\le 10^{-3}$ control bar; Rayleigh quotients reproduce recorded eigenvalues. Band correct.
+- **K-O1 NEITHER:** raw `ko1.json`/`ko1_sys.json` agree (band NEITHER both; $\kappa$ $4.76321881929142$ vs $4.763218838877064$). Frozen kill logic: observed $6\pi$ axis count 10 outside the 95% predictive interval $[21,31]$ (expected $26.64$, $p_{axis}=0.7610274914792728$) → triad-load law killed; equal-$\Lambda$ tests $p=0.206$ / $0.081$ (not $<0.01$); Fisher $p=0.218$ / $0.226$ ($\ge0.05$, grid split not supported) → NEITHER, dynamical reading open. Band correct.
+- **K-C1 HOLDS 44/44:** `kc1_results.jsonl` has exactly 44 lines, idx 0–43 each once (27 line points = 9×3 directions, 15 midpoints, 2 controls). $\lambda_{min}$ global min $0.11018259938706418$, max $0.4469895065138362$; none below $-\tau$ ($\tau=1.7226\times10^{-7}$), none below $0.0946$; all three line directions monotone non-decreasing in radius (recomputed); controls pass ($q^*$ diff $1.14\times10^{-10} < 10^{-9}$ bar; $(0,0,0,0.2)$ diff $4.17\times10^{-11} < 10^{-6}$ bar). Second-tool spot values in `kc1_sys.json` agree to $\le8.8\times10^{-15}$. Band correct. (Midpoints symmetry-equivalent, all $\lambda_{min}\approx0.213661$ — disclosed in the packet; band unaffected.)
+- Remaining verdicts (K-R1 HOLDS, K-L1 HOLDS, P6 FORCED, FP4 GENERIC-S5) are present in `PACKET-4702.json`/`review.json` with disclosed defects; not load-bearing for the FP2 gate and not recomputed here beyond packet consistency.
+
+## 4. Coordinator decision chain — PASS
+
+- Frozen rules say what the adjudication claims (EXP-4703 as frozen, sha `7c284cba…`):
+  - §2 step 5: "One bounded retry per subsector on non-convergence…; a second failure makes the certificate NOTDONE." Chunk 2 attempt 1 + chunk 2b retry both failed to converge the same four single-o subsectors (verified above) → hole-e4 certificate NOTDONE. Correct.
+  - §4: POINT-NOTDONE includes "unconverged certificate"; lane NOTDONE = "any POINT-NOTDONE… A NOTDONE lane has no PHASE band." → lane NOTDONE, no PHASE band. Correct.
+  - §6 stop rule 2: "a second NOTDONE with the same failure signature… → the lane stops, the signature is logged, and the lane is PARKED with the signature as its reopen condition — it is not re-frozen in this run." Same signature verified (single-o LOBPCG stall at 400 iters, eig0 $\approx+0.00216$, res $\sim2.1\times10^{-5}$, identical eigensolver output). Named decider = coordinator (stop rule 4; STATE.md 2026-12-12 02:10Z). No bond/e2 chunks run (no markers/logs). Correct.
+- **No PHASE band or certified-saddle claim anywhere:** `review.json` band field "NOTDONE…; no PHASE band; point is NOT a certified saddle", `phase_band: null`, `certified_saddle: false`, `g_d3a_met: false`, grade null, outcome inconclusive in `verdict_L47-FP2.json`; adjudication states NOTDONE/PARKED, "not a certified saddle… certifies nothing", G-D3 OPEN, recount unchanged. PHASE-* strings occur only in the frozen EXP's band definitions, STATUS.md's terminal-rule restatement, and the adjudication's conditional-trigger rows (FP3 NOT TRIGGERED, FP1 park) — never as a claimed outcome.
+
+## Caveats (recorded, none load-bearing against the verdicts)
+
+- "Bit-identical" attempts: eigensolver output identical on all 16 subsectors; `boot` and re-run `cpu_s` differ (disclosed in STATUS.md).
+- Two required cert fields are absent (F-1122 quotients, F-1114 per-subsector boots); under §5.4 this independently forces NOTDONE-with-field-named, which is the recorded state — it does not undermine the NOTDONE verdict, but any future PHASE claim needs a certificate record carrying both fields.
+- Descriptive reading (total_negative 1, complete, guard pass, $\Delta F$ below site) is consistent with the census prediction but, with `converged_all` False, certifies nothing; the adjudication says exactly this.
