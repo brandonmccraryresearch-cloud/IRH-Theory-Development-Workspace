@@ -1,0 +1,4 @@
+# REPORT_5007 L50-07 NOTDONE-PARKED scheduling/capacity (D/I1)
+Recount 90/45/27/14/4 unchanged; G-D3 OPEN; G-D3a SATISFIES-SCOPED C/I1 e4 hole, never certified saddle unscoped, never rigorous; FP2 NOTDONE PARKED. Same-hands I1. Heavy windows run 02,06,10,14,18,22 UTC only; flock/heavyq, deflate, memwait2700, pin probe, threads1, 4GiB, measured first chunk, resumable.
+
+No heavy chunk launched: adjudication at ~16:40Z is wave window (16-18Z), next run window 18Z, MemAvailable ~1.08GB below 2700MB memwait gate (never lowered). Freeze ready for 18Z window: pin probe, deflate, flock, measured first chunk, shift-invert/contour on bond eeee/eoee + competitor centre, criterion predicate regression artefact. H2 wording cap STANDS (beyond-criterion/engine-independence blocked) until completion or permanent cap recorded at FP review. Age: second-engine owed since run49. Sharpest smaller: one deciding rep (eoee) first chunk priced.
