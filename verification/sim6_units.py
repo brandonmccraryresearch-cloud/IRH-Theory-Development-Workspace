@@ -53,14 +53,32 @@ def free_energy(psi_hat):
     return quad + np.mean(-u/3*p**3 + v/4*p**4)
 
 def analyze(psi_hat):
+    """(psibar, <A>, D4 shell power fraction, dominant-mode count, triad
+    phase locking <cos S>, rms, F excess).
+
+    G-B3 fix (run 52, L52-12; same semantics as WS-A d4model.ModelB.analyze):
+    active-triad lock + zero-state guard. A mode is active iff
+    mag > 0.5*mag.max() (the ndom criterion); lock averages cos S over the
+    triads whose three modes are all active, and is nan when there is no
+    active triad. The shipped all-32-triad mean included roundoff-amplitude
+    modes whose phases are noise, so it was platform-dependent for partial
+    patterns, and it returned a spurious lock=1.0 on the zero state.
+    Zero-state guard: d4 = 0.0 when there is no non-zero-mode power
+    (pnz == 0, shipped code gave nan via 0/0) and ndom = 0 when
+    mag.max() == 0. For the full 24-mode pattern every triad is active
+    and all returned values are unchanged."""
     amps = np.array([psi_hat[gidx(n)]/N**4 for n in vecs])
     mag = np.abs(amps); pha = np.angle(amps)
     p = np.abs(psi_hat)**2
     pnz = p.sum() - p[0,0,0,0]
-    d4 = float((mag**2).sum()/(pnz/N**8))
-    ndom = int((mag > 0.5*mag.max()).sum())
+    d4 = float((mag**2).sum()/(pnz/N**8)) if pnz > 0 else 0.0
+    ndom = int((mag > 0.5*mag.max()).sum()) if mag.max() > 0 else 0
     S = np.array([pha[a]+pha[b]+pha[c] for a,b,c in triads])
-    lock = float(np.mean(np.cos(S)))
+    active = (mag > 0.5*mag.max()) if mag.max() > 0 else \
+        np.zeros(len(mag), bool)
+    act = [k for k, (a, b, c) in enumerate(triads)
+           if active[a] and active[b] and active[c]]
+    lock = float(np.mean(np.cos(S[act]))) if act else float('nan')
     pb = float(psi_hat[0,0,0,0].real/N**4)
     fld = np.fft.ifftn(psi_hat).real
     rms = float(np.sqrt(((fld-fld.mean())**2).mean()))
