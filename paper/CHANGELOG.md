@@ -1,5 +1,7 @@
 # IRH v95 draft — CHANGELOG (against v94 at origin/main 1ea6c14)
 
+## Revision 2026-12-17 (branch paper/v95-rev-2026-12-17): runs 46–50 and the 2026-12-16 decisions integrated; 79 pp. Full list with sources: `CHANGES_2026-12-17.md`. Same-model claim-by-claim validation (I1), 12 findings fixed.
+
 Base: `programme/v94/IRH_v94.tex` (1214 lines, sha256 e69c9565…0975993), unchanged.
 New file: `programme/v95/IRH_v95_draft.tex`, built to `IRH_v95_draft.pdf` (43 pp., XeTeX / TeX Live 2026).
 
